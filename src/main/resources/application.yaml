@@ -26,6 +26,19 @@ flight:
       timeout:  120000
       max-response-size: 10485760
 
+  stripe:
+    publish:
+      key: ${STRIPE_PUBLISH_KEY}
+    secret:
+      key: ${STRIPE_SECRET_KEY}
+    webhook:
+      secret: ${STRIPE_WEBHOOK_SECRET}
+
+  paypal:
+    baseUrl: https://api-m.sandbox.paypal.com
+    clientId: ${PAYPAL_CLIENT_ID}
+    secret: ${PAYPAL_SECRET_KEY}
+
   data:
     redis:
       host: localhost
@@ -45,3 +58,6 @@ logging:
     root: INFO
     com.apiintegration.flightsearch: DEBUG
 
+
+paymentSuccessUrl: http://localhost:8080/api/payment/success
+paymentFailureUrl: http://localhost:8080/api/payment/failure
